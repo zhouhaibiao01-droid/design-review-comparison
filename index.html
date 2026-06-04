@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>首页设计方案对比分析</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #0d0d12;
+    color: #e0e0e6;
+    line-height: 1.7;
+    padding: 40px 20px;
+  }
+  .container { max-width: 1200px; margin: 0 auto; }
+
+  /* Header */
+  .page-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+  .page-header h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 12px;
+    letter-spacing: -0.5px;
+  }
+  .page-header .subtitle {
+    font-size: 15px;
+    color: #888;
+    max-width: 520px;
+    margin: 0 auto;
+  }
+  .tag-chat {
+    display: inline-block;
+    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 16px;
+    letter-spacing: 0.5px;
+  }
+
+  /* Design Cards */
+  .design-section {
+    margin-bottom: 64px;
+  }
+  .design-card {
+    background: #16161e;
+    border: 1px solid #2a2a35;
+    border-radius: 16px;
+    overflow: hidden;
+    transition: border-color 0.3s;
+  }
+  .design-card:hover { border-color: #444; }
+
+  .design-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 32px;
+    border-bottom: 1px solid #2a2a35;
+  }
+  .design-number {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px; font-weight: 700; color: #fff;
+    flex-shrink: 0;
+  }
+  .design-number.n1 { background: linear-gradient(135deg, #f59e0b, #ef4444); }
+  .design-number.n2 { background: linear-gradient(135deg, #3b82f6, #6366f1); }
+  .design-number.n3 { background: linear-gradient(135deg, #10b981, #06b6d4); }
+  .design-title { font-size: 20px; font-weight: 600; color: #fff; }
+  .design-subtitle { font-size: 13px; color: #777; margin-top: 2px; }
+
+  /* Image preview */
+  .design-preview {
+    padding: 24px 32px;
+    display: flex;
+    justify-content: center;
+  }
+  .design-preview img {
+    width: 100%;
+    max-width: 900px;
+    border-radius: 10px;
+    border: 1px solid #2a2a35;
+    cursor: pointer;
+    transition: transform 0.25s, box-shadow 0.25s;
+  }
+  .design-preview img:hover {
+    transform: scale(1.015);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.5);
+  }
+  .click-hint {
+    text-align: center;
+    font-size: 12px;
+    color: #555;
+    padding: 0 32px 20px;
+  }
+
+  /* Analysis table */
+  .analysis-body { padding: 0 32px 32px; }
+  .analysis-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #2a2a35;
+  }
+  .analysis-table th {
+    background: #1c1c28;
+    padding: 14px 20px;
+    text-align: left;
+    font-size: 13px;
+    font-weight: 600;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+  .analysis-table td {
+    padding: 16px 20px;
+    font-size: 14px;
+    line-height: 1.8;
+    vertical-align: top;
+    border-top: 1px solid #222230;
+    background: #13131b;
+  }
+  .analysis-table tr:hover td { background: #181822; }
+  .analysis-table td:first-child {
+    font-weight: 600;
+    color: #ccc;
+    white-space: nowrap;
+    width: 110px;
+  }
+
+  /* Pros & Cons styling */
+  .pro-item, .con-item {
+    margin-bottom: 12px;
+    padding-left: 20px;
+    position: relative;
+  }
+  .pro-item:last-child, .con-item:last-child { margin-bottom: 0; }
+  .pro-item::before {
+    content: "✦";
+    position: absolute;
+    left: 0;
+    color: #10b981;
+    font-size: 11px;
+    top: 2px;
+  }
+  .con-item::before {
+    content: "△";
+    position: absolute;
+    left: 0;
+    color: #f59e0b;
+    font-size: 11px;
+    top: 2px;
+  }
+  .pro-item strong, .con-item strong { color: #e0e0e6; }
+  .pro-item span, .con-item span { color: #999; font-size: 13px; }
+
+  /* Verdict badge */
+  .verdict {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 12px;
+    border-radius: 6px;
+    margin-top: 4px;
+  }
+  .verdict.recommend { background: rgba(16,185,129,0.15); color: #10b981; border: 1px solid rgba(16,185,129,0.25); }
+  .verdict.good { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.25); }
+  .verdict.caution { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.25); }
+
+  /* Summary section */
+  .summary-section {
+    margin-top: 24px;
+    background: #16161e;
+    border: 1px solid #2a2a35;
+    border-radius: 16px;
+    padding: 36px 40px;
+  }
+  .summary-section h2 {
+    font-size: 22px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 24px;
+  }
+  .summary-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 28px;
+  }
+  .summary-item {
+    background: #1c1c28;
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid #2a2a35;
+  }
+  .summary-item .label {
+    font-size: 12px;
+    color: #666;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+  }
+  .summary-item .value {
+    font-size: 15px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .summary-item .desc {
+    font-size: 13px;
+    color: #888;
+    margin-top: 6px;
+    line-height: 1.6;
+  }
+  .final-note {
+    font-size: 14px;
+    color: #888;
+    line-height: 1.8;
+    padding: 20px 24px;
+    background: #1a1a24;
+    border-radius: 10px;
+    border-left: 3px solid #6366f1;
+  }
+  .final-note strong { color: #ccc; }
+
+  /* Lightbox */
+  .lightbox-overlay {
+    display: none;
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0,0,0,0.92);
+    z-index: 9999;
+    cursor: zoom-out;
+    justify-content: center;
+    align-items: center;
+    backdrop-filter: blur(8px);
+  }
+  .lightbox-overlay.active { display: flex; }
+  .lightbox-overlay img {
+    max-width: 92vw;
+    max-height: 92vh;
+    border-radius: 8px;
+    box-shadow: 0 16px 64px rgba(0,0,0,0.6);
+    object-fit: contain;
+  }
+  .lightbox-close {
+    position: fixed;
+    top: 20px; right: 28px;
+    color: #fff;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 10000;
+    width: 44px; height: 44px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.1);
+    transition: background 0.2s;
+  }
+  .lightbox-close:hover { background: rgba(255,255,255,0.2); }
+  .lightbox-label {
+    position: fixed;
+    bottom: 28px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #aaa;
+    font-size: 14px;
+    background: rgba(0,0,0,0.6);
+    padding: 8px 20px;
+    border-radius: 20px;
+    z-index: 10000;
+  }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    .summary-grid { grid-template-columns: 1fr; }
+    .design-header { padding: 20px; }
+    .design-preview { padding: 16px; }
+    .analysis-body { padding: 0 16px 24px; }
+    .summary-section { padding: 24px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="page-header">
+    <div class="tag-chat">核心场景：重 Chat</div>
+    <h1>首页设计方案对比分析</h1>
+    <p class="subtitle">围绕"以对话为核心交互"的产品定位，从信息架构、视觉引导、Chat 体验适配三个维度评估三个首页方案</p>
+  </div>
+
+  <!-- 方案一 -->
+  <div class="design-section">
+    <div class="design-card">
+      <div class="design-header">
+        <div class="design-number n1">A</div>
+        <div>
+          <div class="design-title">方案一：全功能导航 + 技能卡片展示</div>
+          <div class="design-subtitle">侧边栏含 New Project 分区，主区展示 Skill 卡片 + Showcase 画廊</div>
+        </div>
+      </div>
+      <div class="design-preview">
+        <img src="design-1.png" alt="方案一" onclick="openLightbox(this, '方案一：全功能导航 + 技能卡片展示')">
+      </div>
+      <div class="click-hint">点击图片可放大预览</div>
+      <div class="analysis-body">
+        <table class="analysis-table">
+          <thead><tr><th>维度</th><th>分析</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>亮点</td>
+              <td>
+                <div class="pro-item"><strong>功能展示最完整</strong> <span>— Skill Name 卡片行（Kling 3.0 4K / help me find / 文档预览）直观呈现平台核心能力，新用户无需进入对话即可了解可做什么</span></div>
+                <div class="pro-item"><strong>Showcase 画廊吸引力强</strong> <span>— 底部横向滚动作品卡片（Piggy Mirror / Mystery Monster / Tom & Jerry）以实例激发创作灵感，降低冷启动门槛</span></div>
+                <div class="pro-item"><strong>黄色欢迎语温暖有感</strong> <span>— "Hi. What story do you want to tell today?" 大号黄色字体视觉焦点突出，营造对话式引导氛围</span></div>
+                <div class="pro-item"><strong>导航入口丰富</strong> <span>— New Project 分区提供 Create / Design / Launch 三条快捷路径，高阶用户可快速跳转</span></div>
+              </td>
+            </tr>
+            <tr>
+              <td>缺点</td>
+              <td>
+                <div class="con-item"><strong>侧边栏信息冗余</strong> <span>— "New Project" 与 "Today" 分区下的条目高度重复（Create New Agent、Design Custom Agent 等），增加认知负担</span></div>
+                <div class="con-item"><strong>Chat 输入框被弱化</strong> <span>— 输入框位于欢迎语下方、技能卡片上方，夹在多层内容之间，视觉权重不够突出，不符合"重 Chat"定位</span></div>
+                <div class="con-item"><strong>页面信息密度过高</strong> <span>— 侧边栏三级分区 + 主区四层内容（欢迎语→输入→技能→Showcase），首屏负荷大，用户需滚动才能看到全貌</span></div>
+                <div class="con-item"><strong>缺少通知/状态系统</strong> <span>— 顶栏没有消息铃铛或通知角标，异步消息（任务完成、Agent 回复等）缺少承接入口</span></div>
+              </td>
+            </tr>
+            <tr>
+              <td>Chat 适配</td>
+              <td>
+                <span class="verdict caution">一般</span><br>
+                <span style="color:#999; font-size:13px; margin-top:6px; display:inline-block;">侧边栏的 New Project 分区分散了对 Chat 输入的注意力；首屏元素过多，对话入口不够"唯一"和"聚焦"</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 方案二 -->
+  <div class="design-section">
+    <div class="design-card">
+      <div class="design-header">
+        <div class="design-number n2">B</div>
+        <div>
+          <div class="design-title">方案二：精简导航 + 项目卡片预览</div>
+          <div class="design-subtitle">侧边栏简化为 Today / Last 7 Days，主区以项目卡片替代技能卡片，Earn 高亮</div>
+        </div>
+      </div>
+      <div class="design-preview">
+        <img src="design-2.png" alt="方案二" onclick="openLightbox(this, '方案二：精简导航 + 项目卡片预览')">
+      </div>
+      <div class="click-hint">点击图片可放大预览</div>
+      <div class="analysis-body">
+        <table class="analysis-table">
+          <thead><tr><th>维度</th><th>分析</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>亮点</td>
+              <td>
+                <div class="pro-item"><strong>侧边栏结构最清晰</strong> <span>— 仅保留 Today 和 Last 7 Days 两级时间维度，去掉了冗余的 New Project 分区，导航认知成本最低</span></div>
+                <div class="pro-item"><strong>Chat 输入区更突出</strong> <span>— 输入框下方直接衔接项目卡片，中间没有技能卡片层的干扰，对话入口的视觉权重相对更高</span></div>
+                <div class="pro-item"><strong>Earn 入口有商业价值</strong> <span>— 蓝色高亮的 "Earn" 条目为平台变现/激励体系提供了独立入口，不影响主区 Chat 体验</span></div>
+                <div class="pro-item"><strong>整体视觉更干净</strong> <span>— 主区信息层级减少一层，首屏留白更多，用户注意力更容易集中在输入框</span></div>
+              </td>
+            </tr>
+            <tr>
+              <td>缺点</td>
+              <td>
+                <div class="con-item"><strong>功能传达偏弱</strong> <span>— 项目卡片（Kling 3.0 4K / help me find... / 文档预览）缺少明确的 "Skill Name" 标签，新用户对平台能力的感知不如方案一直观</span></div>
+                <div class="con-item"><strong>卡片语义模糊</strong> <span>— "help me find..." 卡片的意图不够清晰——是搜索？是推荐？是新建？容易让用户困惑</span></div>
+                <div class="con-item"><strong>右侧内容被裁切</strong> <span>— 第三张卡片在视口边缘被截断，信息展示不完整，可能影响用户对内容总量的预期</span></div>
+                <div class="con-item"><strong>缺少通知承接</strong> <span>— 同方案一，顶栏无消息通知入口，异步 Chat 场景下的消息触达存在缺口</span></div>
+              </td>
+            </tr>
+            <tr>
+              <td>Chat 适配</td>
+              <td>
+                <span class="verdict recommend">最佳</span><br>
+                <span style="color:#999; font-size:13px; margin-top:6px; display:inline-block;">侧边栏不抢注意力，Chat 输入框在主区的位置和权重最合理；精简导航让用户自然聚焦于对话</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 方案三 -->
+  <div class="design-section">
+    <div class="design-card">
+      <div class="design-header">
+        <div class="design-number n3">C</div>
+        <div>
+          <div class="design-title">方案三：技能标注优化 + 通知体系</div>
+          <div class="design-subtitle">在方案二基础上为卡片增加 Skill Name 标签，并引入通知铃铛与角标</div>
+        </div>
+      </div>
+      <div class="design-preview">
+        <img src="design-3.png" alt="方案三" onclick="openLightbox(this, '方案三：技能标注优化 + 通知体系')">
+      </div>
+      <div class="click-hint">点击图片可放大预览</div>
+      <div class="analysis-body">
+        <table class="analysis-table">
+          <thead><tr><th>维度</th><th>分析</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>亮点</td>
+              <td>
+                <div class="pro-item"><strong>功能与简洁的平衡点</strong> <span>— 继承了方案二的精简侧边栏，同时为卡片加上 "Skill Name" 标签，弥补了方案二功能传达不足的短板</span></div>
+                <div class="pro-item"><strong>通知系统解决异步痛点</strong> <span>— 铃铛图标 + 红色角标（5条未读）为 Agent 异步回复、任务完成等场景提供了消息中心入口，对重 Chat 产品至关重要</span></div>
+                <div class="pro-item"><strong>卡片语义更清晰</strong> <span>— 三张卡片各自带有明确的技能标签和副标题（Your AI in One Midge），用户能快速理解每张卡片的用途</span></div>
+                <div class="pro-item"><strong>Showcase 与主区有层次感</strong> <span>— Showcase 画廊在视觉上与上方 Skill 卡片有明确的分区感，信息层级比方案一更清晰</span></div>
+              </td>
+            </tr>
+            <tr>
+              <td>缺点</td>
+              <td>
+                <div class="con-item"><strong>通知角标可能分散注意力</strong> <span>— 红色数字 "5" 在暗色界面上非常抢眼，可能打断用户正在进行的对话思路，需要考虑是否默认静音或弱化展示</span></div>
+                <div class="con-item"><strong>第二张卡片 "help me find..." 仍模糊</strong> <span>— 虽然加了 Skill Name 标签，但核心文案仍未解释清楚这张卡片的交互意图</span></div>
+                <div class="con-item"><strong>顶栏元素偏多</strong> <span>— Upgrade 按钮 + 铃铛 + 头像三个元素挤在右侧，在窄屏下可能显得拥挤</span></div>
+                <div class="con-item"><strong>输入框视觉权重一般</strong> <span>— 输入框的边框和背景对比度不够强，与上方黄色欢迎语之间的视觉落差较大，Chat 入口感略弱</span></div>
+              </td>
+            </tr>
+            <tr>
+              <td>Chat 适配</td>
+              <td>
+                <span class="verdict good">良好</span><br>
+                <span style="color:#999; font-size:13px; margin-top:6px; display:inline-block;">通知系统是重 Chat 产品的必要基础设施；侧边栏结构合理，但输入框本身的视觉引导还有优化空间</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- 综合对比 -->
+  <div class="summary-section">
+    <h2>综合对比与建议</h2>
+    <div class="summary-grid">
+      <div class="summary-item" style="border-top: 3px solid #f59e0b;">
+        <div class="label">方案 A</div>
+        <div class="value">全功能导航</div>
+        <div class="desc">信息最丰富但密度过高，侧边栏冗余拖累 Chat 聚焦度。适合功能展示型首页，不太适合以对话为核心的产品。</div>
+      </div>
+      <div class="summary-item" style="border-top: 3px solid #3b82f6;">
+        <div class="label">方案 B</div>
+        <div class="value">精简导航</div>
+        <div class="desc">Chat 体验最聚焦，侧边栏最干净。但功能传达偏弱，新用户缺少对平台能力的快速认知。适合老用户为主的产品阶段。</div>
+      </div>
+      <div class="summary-item" style="border-top: 3px solid #10b981;">
+        <div class="label">方案 C</div>
+        <div class="value">技能标注 + 通知</div>
+        <div class="desc">在简洁与功能之间取得了最好的平衡。通知系统是重 Chat 产品的刚需。综合来看最推荐，但需打磨通知角标的干扰问题。</div>
+      </div>
+    </div>
+    <div class="final-note">
+      <strong>建议策略：</strong>以方案 C 为基础，吸收方案 B 的"极简侧边栏"理念，重点做三件事——<strong>1）</strong>增强输入框的视觉权重（加大对比度或添加微动效引导）；<strong>2）</strong>优化通知角标的展示方式（比如改为小红点 + 数字仅在 hover 时显示）；<strong>3）</strong>重新设计 "help me find..." 卡片的文案，让每张 Skill 卡片的用途一目了然。这样既保证了 Chat 的核心地位，又不牺牲功能发现和异步消息的闭环体验。
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div class="lightbox-overlay" id="lightbox" onclick="closeLightbox()">
+  <div class="lightbox-close" onclick="closeLightbox()">✕</div>
+  <img id="lightbox-img" src="" alt="">
+  <div class="lightbox-label" id="lightbox-label"></div>
+</div>
+
+<script>
+function openLightbox(img, label) {
+  const overlay = document.getElementById('lightbox');
+  const lbImg = document.getElementById('lightbox-img');
+  const lbLabel = document.getElementById('lightbox-label');
+  lbImg.src = img.src;
+  lbLabel.textContent = label;
+  overlay.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox() {
+  document.getElementById('lightbox').classList.remove('active');
+  document.body.style.overflow = '';
+}
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeLightbox();
+});
+</script>
+
+</body>
+</html>
